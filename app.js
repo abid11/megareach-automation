@@ -114,8 +114,8 @@ function render(){
 var path=location.pathname.replace(/\/$/,'')||'/';
 var page=PAGES[path];var post=null;
 if(!page&&path.indexOf('/blog/')===0){post=BLOG.filter(function(b){return '/blog/'+b.slug===path})[0];
-if(post)page={t:post.title+' — MegaReach',d:post.desc,h:function(){return `<section><div class="wrap"><article class="post"><span class="tag">${post.date}</span><h1 style="margin-left:0;font-size:clamp(2rem,5vw,3.4rem)">${post.title}</h1><p class="lead" style="margin-left:0">${post.desc}</p>${post.body.map(function(p){return '<p>'+p+'</p>'}).join('')}<div class="notice">MegaReach is a beta/demo. Try the <a href="/tools">free working tools</a> or <a href="mailto:${MAIL}">join the waitlist</a>.</div><p><a href="/blog">← All articles</a></p></article></div></section>`}}}}
-if(!page)page={t:'Page not found — MegaReach',d:'This page does not exist.',h:function(){return `<section><div class="wrap" style="text-align:center"><h1>404 — page not found</h1><p class="lead">This page does not exist (yet).</p><a class="btn" href="/">Back to home</a></div></section>`}}
+if(post)page={t:post.title+' — MegaReach',d:post.desc,h:function(){return `<section><div class="wrap"><article class="post"><span class="tag">${post.date}</span><h1 style="margin-left:0;font-size:clamp(2rem,5vw,3.4rem)">${post.title}</h1><p class="lead" style="margin-left:0">${post.desc}</p>${post.body.map(function(p){return '<p>'+p+'</p>'}).join('')}<div class="notice">MegaReach is abeta/demo. Try the <a href="/tools">free working tools</a> or <a href="mailto:${MAIL}">join the waitlist</a>.</div><p><a href="/blog">← All articles</a></p></article></div></section>`}}}}
+if(!page)page={t:'Page not found — MegaReach',d:'This page does not exist.',h:function(){return `<section><div class="wrap" style="text-align:center"><h1>404 — page not found</h1><p class="lead">This ;page does not exist (yet).</p><a class="btn" href="/">Back to home</a></div></section>`}}
 document.title=page.t;
 var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',page.d);
 var can=document.querySelector('link[rel="canonical"]');if(can)can.setAttribute('href','https://megareach-automation.vercel.app'+(path==='/'?'/':path));
@@ -130,4 +130,4 @@ if(!saved&&c)c.style.display='block';
 function set(v){try{localStorage.setItem('mr_cookie',v)}catch(e){}if(c)c.style.display='none'}
 var ok=document.getElementById('cookieOk'),no=document.getElementById('cookieNo');
 if(ok)ok.onclick=function(){set('all')};if(no)no.onclick=function(){set('essential')}})();
-render();
+render();;
